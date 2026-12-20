@@ -33,6 +33,7 @@
 #include "frontier.h"
 #include "selclk.h"
 #include "wildcard.h"
+#include "lz78.h"
 
 #define UHARC_VERSION_STR "0.6b"
 
@@ -885,6 +886,15 @@ static int run_selftest(void)
             return 1;
         }
         printf("  [OK] EXE & multimedia filter self-test passed\n");
+    }
+
+    /* LZ78 encoder/decoder roundtrip check */
+    {
+        if (uha_lz78_selftest() != 0) {
+            fprintf(stderr, "FAIL: LZ78 encoder/decoder self-test failed\n");
+            return 1;
+        }
+        printf("  [OK] LZ78 encoder/decoder self-test passed\n");
     }
 
     /* Path traversal safety check */
