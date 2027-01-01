@@ -749,27 +749,26 @@ int uha_encode_lz78(const uha_member *members, int count,
     kb = uha_get_dict_kb();
     cap = (kb > 0) ? (uint32_t)kb : 32u;
     order = uha_lz78_select_order(cap, usize);
-    int roundtrip_ok = 0;
     rc = uha_lz78_encode(plain, usize, order, NULL, 0, &pk, &pklen);
-    if (rc == 0 && pk && pklen < usize) {
-        uint8_t *chk = (uint8_t *)malloc(usize ? (size_t)usize : 1);
-        if (chk) {
-            int drc = uha_lz78_decode(pk, pklen, order, usize, NULL, count, chk, usize);
-            if (drc == 0 && memcmp(chk, plain, usize) == 0)
-                roundtrip_ok = 1;
-            free(chk);
-        }
+    if (rc != 0 || !pk) {
+        free(plain);
+        return rc ? rc : -4;
     }
-    if (!roundtrip_ok) {
-        free(pk);
-        pk = (uint8_t *)malloc(usize ? (size_t)usize : 1);
-        if (!pk) {
+    {
+        uint8_t *chk = (uint8_t *)malloc(usize ? (size_t)usize : 1);
+        if (!chk) {
             free(plain);
+            free(pk);
             return -4;
         }
-        if (usize > 0)
-            memcpy(pk, plain, usize);
-        pklen = usize;
+        rc = uha_lz78_decode(pk, pklen, order, usize, NULL, count, chk, usize);
+        if (rc != 0 || memcmp(chk, plain, usize) != 0) {
+            free(chk);
+            free(plain);
+            free(pk);
+            return rc ? rc : -3;
+        }
+        free(chk);
     }
     free(plain);
     rc = encode_archive(members, count, family, order, pk, (uint32_t)pklen, out, outlen);

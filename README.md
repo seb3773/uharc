@@ -112,7 +112,7 @@ The engine is verified continuously via built-in self-tests and Python complianc
 | **Reference Corpus Decompression** | `tests/test_all.py` across `corpus/archives/*.uha` (+ 4 `extra/*.uha`) | **89 / 89** (+4) | **100% MD5 PASS** |
 | **Legacy UHARC 0.4 Decompression** | `tests/test_04.py` across `corpus/archives_04/` (Store, RLE, LZ78, LZP, PPM, ALZ, `-pw`, EXE/MM/FAX) | **68 / 68** (103/103 full) | **100% PASS (ASan/UBSan clean)** |
 | **Legacy UHARC 0.2 Decompression** | `tests/test_02.py` across `corpus/archives_02/` (Store, RLE, LZ78, PPM/LZ 8..43, EXE unfilter) | **32 / 32** (48/48 full) | **100% PASS (Bit-Exact)** |
-| **Roundtrip Suite** | `tests/test_roundtrip.py` (4 files $\times$ 6 modes, also ASan/UBSan clean) | **24 / 24** | **100% MD5 PASS** |
+| **Roundtrip Suite** | `tests/test_roundtrip.py` (4 files $\times$ 7 modes including `-mw`, also ASan/UBSan clean) | **28 / 28** | **100% MD5 PASS** |
 | **Mono-File Standard Parity** | `tests/test_parity.py`: 12 files (`empty.dat`..`zeros.bin`) $\times$ `-m0,-mz,-mx,-m1,-m2,-m3` | **72 / 72** | **100% Bit-Identical (`arc[39..]`, 0 diffs)** |
 | **Dictionary Scaling** | `records.bin` with `-m3` across `-md16`, `-md256`, `-md1024`, `-md4096` | **4 / 4** | **100% Bit-Identical (`arc[39..]`, 0 diffs)** |
 | **Multimedia Filtering** | `image24.raw` with `-m3 -mm-` (`image24__m3_nomm.uha`) and default `-mm+` (`image24.raw__m3.uha`) | **2 / 2** | **100% Bit-Identical (`arc[39..]`, 0 diffs)** |

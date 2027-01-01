@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Roundtrip compression and verification test suite for UHARC 0.6b.
 
-Compresses input files under all compression modes (-m0, -m1, -m2, -m3, -mx, -mz),
+Compresses input files under all compression modes (-m0, -m1, -m2, -m3, -mx, -mz, -mw),
 tests archive integrity with `uharc t`, extracts with `uharc x`, and verifies
 byte-identical MD5 match.
 
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BIN = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "uharc"
 INPUT = ROOT / "corpus" / "input"
 
-MODES = ["-m0", "-m1", "-m2", "-m3", "-mx", "-mz"]
+MODES = ["-m0", "-m1", "-m2", "-m3", "-mx", "-mz", "-mw"]
 TEST_FILES = ["hello.txt", "code.c", "pattern.bin", "zeros.bin"]
 
 
